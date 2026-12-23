@@ -2,7 +2,9 @@
 # inherit each other's profile directory.
 $global:PROFILEDIR = $PSScriptRoot
 
-$UserInteractive = -not ([Environment]::GetCommandLineArgs() -Contains '-NonInteractive') -and ($host.Name -eq 'ConsoleHost')
+ # PSReadLine, aliases, completions and the prompt need a real console.
+$UserInteractive = -not ([Environment]::GetCommandLineArgs() -Contains '-NonInteractive') -and
+ ($host.Name -eq 'ConsoleHost') -and -not [Console]::IsOutputRedirected
 
 If ($UserInteractive) {
     # PSReadline Settings
